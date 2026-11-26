@@ -1,6 +1,7 @@
 # pocknix-lock-migrate — rolling device -> locked base. The base repo URL is stamped in
 # at build time (POCKNIX_BASE_URL from build-packages.sh) and is stable across snapshots,
 # so a bumped base never has to repoint devices.
+# ./nodeps: makepkg -s would drag pocknix-base and pocknix-snapshots into the build chroot for a script package.
 pkgname=pocknix-lock-migrate
 pkgver=0.1.0
 pkgrel=6

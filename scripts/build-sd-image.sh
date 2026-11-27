@@ -97,8 +97,10 @@ PARTUUID=${SD_BOOT_PARTUUID}  /flash             vfat   rw,noatime,nofail       
 EOF
   echo "pocknix" > "${root}/etc/hostname"
   # ALARM ships no /etc/localtime; without the symlink, timezone changes in the UI have nothing
-  # to land in and silently stay UTC.
-  chroot "${root}" ln -sfn "/usr/share/zoneinfo/${SD_TIMEZONE:-UTC}" /etc/localtime
+  # to land in and silently stay UTC — a typo'd SD_TIMEZONE fails the same way, so check the file.
+  [ -f "${root}/usr/share/zoneinfo/${SD_TIMEZONE}" ] \
+    || die "SD_TIMEZONE='${SD_TIMEZONE}' is not a zone file in the rootfs"
+  chroot "${root}" ln -sfn "/usr/share/zoneinfo/${SD_TIMEZONE}" /etc/localtime
 
   if [ -d "${POCKNIX_ROOT}/overlay" ]; then
     log "installing overlay (diag + helpers)"
